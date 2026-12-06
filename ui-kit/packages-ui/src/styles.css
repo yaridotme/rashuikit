@@ -1,0 +1,95 @@
+/* Global CSS of the Rasam kit (brand/rasam/antd/README.md, «آنچه AntD خودش ندارد»).
+   ⛔ Local font only (architecture, principle 10) · ⛔ no letter-spacing on Persian ·
+   ⛔ only logical properties (margin-inline-start…), never left/right. */
+
+@font-face { font-family: "Estedad"; font-weight: 400; font-display: swap; src: url("./assets/fonts/Estedad-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Estedad"; font-weight: 500; font-display: swap; src: url("./assets/fonts/Estedad-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Estedad"; font-weight: 600; font-display: swap; src: url("./assets/fonts/Estedad-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Estedad"; font-weight: 700; font-display: swap; src: url("./assets/fonts/Estedad-Bold.woff2") format("woff2"); }
+
+html, body, #root { margin: 0; min-height: 100%; }
+body { font-family: "Estedad", "Tahoma", "Segoe UI", sans-serif; }
+
+/* Disabled: 45% opacity and not-allowed, no colour change (tokens.disabled.opacity). */
+.ant-btn:disabled, .ant-input[disabled], .ant-select-disabled, .ant-picker-disabled {
+  opacity: 0.45; cursor: not-allowed;
+}
+
+/* Skip link: the first Tab of every page goes to <main id="main">. */
+.rasam-skip { position: absolute; inset-inline-start: 8px; top: -48px; z-index: 1000; }
+.rasam-skip:focus { top: 8px; }
+
+/* Screen-reader text. ⚠️ inside a scrolling box the box must be position: relative. */
+.rasam-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Numbers and codes the user copies stay Latin and left-to-right inside RTL text. */
+.rasam-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Trees: a long name is cut with «…» inside its row instead of pushing the page sideways
+   (measured: a 4th-level unit name made a 390px page 471px wide — RERP-3.2). */
+.ant-tree .ant-tree-treenode { max-width: 100%; }
+.ant-tree .ant-tree-node-content-wrapper { min-width: 0; overflow: hidden; }
+.ant-tree .ant-tree-title { display: block; min-width: 0; overflow: hidden; }
+
+/* The dashboard grid (RERP-2.28): the drop shadow of a dragged widget in the info tone, not
+   the library's red (⛔ red is the main action only — 07-brand.md). */
+.rasam-dashboard-grid .react-grid-item.react-grid-placeholder {
+  background: var(--rasam-grid-placeholder); opacity: 0.18; border-radius: 8px;
+}
+.rasam-dashboard-grid .react-grid-item > .react-resizable-handle { z-index: 2; }
+
+/* The two-tier menu (RERP-3.30): hover and keyboard focus. Colours come in as variables set
+   from tokens.json by SideNav / AppShell. */
+.rasam-rail-item:not([aria-current]):hover,
+.rasam-panel-item:not([aria-current]):hover,
+.rasam-panel-fold:hover { background: var(--rasam-nav-hover) !important; }
+.rasam-rail-item:focus-visible,
+.rasam-panel-item:focus-visible,
+.rasam-panel-fold:focus-visible { outline: 3px solid var(--rasam-focus); outline-offset: 1px; }
+.rasam-rail-item, .rasam-panel-item, .rasam-panel-fold {
+  transition: background 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Menu and «where you are» motion (RERP-3.39): only transform and opacity, the slow token
+   for the panel and mid for a fade; ⛔ no bounce. Reduced motion (above) turns it all off.
+   The panel slides toward the rail — to the right, as the app is right-to-left. */
+.rasam-float {
+  position: absolute; inset-block: 0; inset-inline-start: var(--rasam-rail); display: flex;
+  opacity: 0; transform: translateX(16px); visibility: hidden; pointer-events: none;
+  transition: opacity var(--rasam-slow) var(--rasam-ease), transform var(--rasam-slow) var(--rasam-ease),
+    visibility 0s linear var(--rasam-slow);
+}
+.rasam-float[data-open] {
+  opacity: 1; transform: none; visibility: visible; pointer-events: auto;
+  transition: opacity var(--rasam-slow) var(--rasam-ease), transform var(--rasam-slow) var(--rasam-ease), visibility 0s;
+}
+.rasam-float[data-anim="out"] { visibility: visible; animation: rasam-panel-out var(--rasam-slow) var(--rasam-ease) both; }
+.rasam-pin-in { animation: rasam-panel-in var(--rasam-slow) var(--rasam-ease) both; }
+.rasam-fade-in { animation: rasam-fade-in var(--rasam-mid, 0.2s) var(--rasam-ease, ease) both; }
+@keyframes rasam-panel-in { from { opacity: 0; transform: translateX(16px); } }
+@keyframes rasam-panel-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(16px); } }
+@keyframes rasam-fade-in { from { opacity: 0; transform: translateY(4px); } }
+
+/* The search box of the top bar (RERP-3.31): a button that looks like a field. */
+.rasam-search-trigger { transition: border-color var(--rasam-mid, 0.2s) var(--rasam-ease, ease); }
+.rasam-search-trigger:hover { border-color: var(--rasam-field-hover) !important; }
+.rasam-search-trigger:focus-visible { outline: 3px solid var(--rasam-focus); outline-offset: 1px; }
+
+/* Edit in place (RERP-3.48): the pencil shows on hover or keyboard focus on a desktop and
+   always on a touch screen; the editable value gets a faint background on hover. */
+.rasam-inline-editable:hover { background: var(--rasam-inline-hover); cursor: text; }
+.rasam-inline-editable .rasam-inline-pencil { opacity: 0; }
+.rasam-inline-editable:hover .rasam-inline-pencil,
+.rasam-inline-editable:focus-within .rasam-inline-pencil,
+.rasam-inline-touch .rasam-inline-pencil { opacity: 1; }
+
+/* AccessToggle (RERP-3.67): a part not picked lightens on hover; focus as everywhere. */
+.rasam-access-part:not([aria-checked="true"]):not([aria-disabled]):hover { background: var(--rasam-nav-hover) !important; }
+.rasam-access-part:focus-visible { outline: 3px solid var(--rasam-focus); outline-offset: 1px; }
